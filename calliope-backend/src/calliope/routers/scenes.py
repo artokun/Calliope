@@ -108,6 +108,12 @@ async def create_scene(project_id: int, payload: SceneCreate) -> dict[str, Any]:
         conn.close()
 
 
+# Nullable scene columns a PATCH may set back to NULL by sending an explicit null.
+CLEARABLE_SCENE_FIELDS = frozenset(
+    {"beat_id", "location_id", "workflow_id", "env_image_path", "video_path", "action", "dialog"}
+)
+
+
 @router.patch("/{project_id}/scenes/{scene_id}")
 async def update_scene(project_id: int, scene_id: int, payload: SceneUpdate) -> dict[str, Any]:
     conn = get_db(settings.db_path)
@@ -123,7 +129,11 @@ async def update_scene(project_id: int, scene_id: int, payload: SceneUpdate) -> 
         # video_settings arrives as a dict — the generic UPDATE path below only
         # handles scalars, so serialize it into its JSON column (or NULL it).
         video_settings = data.pop("video_settings", None)
-        data = {k: v for k, v in data.items() if v is not None}
+        # exclude_unset already drops fields the client did not send, so a None that
+        # survives it was sent on purpose. Keep it for the columns where "clear" is a
+        # real edit — a scene can leave its beat, drop its location, or lose its
+        # workflow — instead of silently returning the row unchanged with a 200.
+        data = {k: v for k, v in data.items() if v is not None or k in CLEARABLE_SCENE_FIELDS}
         if data:
             fields = ", ".join(f"{k} = :{k}" for k in data)
             data["id"] = scene_id
