@@ -2,6 +2,7 @@
 	import './app.css';
 	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
 	import ToastHost from '$lib/components/ToastHost.svelte';
+	import EmbedHost from '$lib/components/EmbedHost.svelte';
 
 	const queryClient = new QueryClient({
 		defaultOptions: {
@@ -13,4 +14,5 @@
 <QueryClientProvider client={queryClient}>
 	<slot />
 	<ToastHost />
+	<EmbedHost />
 </QueryClientProvider>

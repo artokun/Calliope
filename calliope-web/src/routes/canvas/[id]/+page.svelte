@@ -19,6 +19,7 @@
 	import CanvasWorkspace from '$lib/canvas/CanvasWorkspace.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { t } from '$lib/i18n.svelte';
+	import { askHost, reportContext } from '$lib/embed';
 	import { storageGet, storageSet } from '$lib/storage';
 	import {
 		agentApi,
@@ -57,6 +58,7 @@
 
 	const canvas = $derived($canvasQuery.data?.canvas ?? null);
 	const projectId = $derived(canvas?.project_id ?? null);
+	$effect(() => reportContext({ canvasId, projectId, sessionId: activeId }));
 	let stageSignal = $state(0);
 
 	// ---- sessions + chat ----------------------------------------------------
@@ -246,6 +248,7 @@
 	}
 
 	function setComposerDraft(text: string) {
+		if (askHost(text, { draft: true })) return;
 		composerDraft = text;
 		composerNonce++;
 	}

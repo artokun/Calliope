@@ -12,6 +12,7 @@
 	import { connectEvents } from '$lib/events';
 	import { toast } from '$lib/toast';
 	import { t } from '$lib/i18n.svelte';
+	import { reportContext } from '$lib/embed';
 	import { stageStore } from '$lib/stage/stageStore.svelte';
 	import { stageApi } from '$lib/stage/api';
 	import DirectorDesk from '$lib/stage/components/DirectorDesk.svelte';
@@ -38,6 +39,7 @@
 		requestedActionRaw === 'sync' || requestedActionRaw === 'record' ? requestedActionRaw : null;
 
 	let sessionId = $state<number | null>(null);
+	$effect(() => reportContext({ sessionId }));
 	let compositionReady = $state(false);
 	let switching = $state(false);
 	let railCollapsed = $state(false);

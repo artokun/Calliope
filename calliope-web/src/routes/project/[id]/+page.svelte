@@ -17,6 +17,7 @@
 	import Skeleton from '$lib/components/ui/Skeleton.svelte';
 	import StatusChip from '$lib/components/ui/StatusChip.svelte';
 	import { t } from '$lib/i18n.svelte';
+	import { embedded } from '$lib/embed';
 	import { jobsApi, projects, settings } from '$lib/api';
 	import { connectEvents, type CalliopeEvent, type EventConnectionState } from '$lib/events';
 	import { handleJobEvent } from '$lib/jobProgress';
@@ -98,7 +99,7 @@
 	);
 
 	const isConfigured = $derived(
-		Boolean($settingsQuery.data?.llm_base_url && $settingsQuery.data?.llm_model),
+		embedded || Boolean($settingsQuery.data?.llm_base_url && $settingsQuery.data?.llm_model),
 	);
 	const projectTitle = $derived($storyQuery.data?.project?.title ?? 'Project');
 

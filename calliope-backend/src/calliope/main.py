@@ -21,6 +21,7 @@ from calliope.routers import (
     assets,
     canvas,
     events,
+    host,
     jobs,
     library,
     playground,
@@ -142,6 +143,7 @@ def create_app(static_dir: Path | None = None) -> FastAPI:
     app.include_router(timeline.router, prefix="/api/projects", tags=["timeline"])
     app.include_router(agent.router, prefix="/api/agent", tags=["agent"])
     app.include_router(events.router, prefix="/api/events", tags=["events"])
+    app.include_router(host.router, prefix="/api/host", tags=["host"])
 
     @app.get("/api/health")
     async def health() -> dict:

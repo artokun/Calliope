@@ -8,6 +8,7 @@
 	import { agentDeepLink } from '$lib/agentTasks';
 	import { toast } from '$lib/toast';
 	import { t } from '$lib/i18n.svelte';
+	import { askHost } from '$lib/embed';
 	import Button from '$lib/components/ui/Button.svelte';
 	import StatusChip from '$lib/components/ui/StatusChip.svelte';
 	import Modal from '$lib/components/ui/Modal.svelte';
@@ -87,6 +88,7 @@
 
 	async function breakIntoShots(scene: Scene) {
 		if (expandingIds.length > 0 || expandingAll) return;
+		if (askHost(`Break scene ${scene.order_index} into shots.`)) return;
 		expandingIds = [...expandingIds, scene.id];
 		try {
 			const res = await projects.expandClips(projectId, { scene_ids: [scene.id] });
@@ -111,6 +113,7 @@
 			!window.confirm(t('script.toast.breakAllConfirm', { count: sceneCount }))
 		)
 			return;
+		if (askHost('Break every scene into shots.')) return;
 		expandingAll = true;
 		try {
 			const res = await projects.expandClips(projectId, { all: true });
