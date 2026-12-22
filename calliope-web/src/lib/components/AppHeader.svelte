@@ -3,7 +3,7 @@
 	import { t } from '$lib/i18n.svelte';
 
 interface Props {
-	active?: 'projects' | 'canvas' | 'build-scene' | 'library' | 'settings';
+	active?: 'projects' | 'canvas' | 'build-scene' | 'library' | 'settings' | 'videos' | 'about';
 	crumb?: string;
 	/** Optional status content rendered between the crumb and the nav. */
 	status?: import('svelte').Snippet;
@@ -32,6 +32,8 @@ interface Props {
 			<a class="nav-link" class:active={active === 'build-scene'} href="/build-scene">{t('nav.buildScene')}</a>
 			<a class="nav-link" class:active={active === 'library'} href="/library">{t('nav.library')}</a>
 			<a class="nav-link" class:active={active === 'settings'} href="/settings">{t('nav.settings')}</a>
+			<a class="nav-link" class:active={active === 'videos'} href="/videos">{t('nav.videos')}</a>
+			<a class="nav-link" class:active={active === 'about'} href="/about">{t('nav.about')}</a>
 		</nav>
 	</div>
 	<div class="header-right">
@@ -127,6 +129,7 @@ interface Props {
 			align-items: stretch;
 		}
 		.top-nav {
+			flex-wrap: wrap;
 			margin-left: 0;
 			width: 100%;
 		}

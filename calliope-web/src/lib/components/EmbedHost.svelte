@@ -5,6 +5,7 @@
 	 * for the user to approve: nothing queues until they press Generate here.
 	 */
 	import { onMount } from 'svelte';
+	import { useQueryClient } from '@tanstack/svelte-query';
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { assetUrl } from '$lib/api';
 	import { AGENT_TASK_PROMPTS, isAgentTaskKind } from '$lib/agentTasks';
@@ -29,6 +30,7 @@
 		session_id: number | null;
 	};
 
+	const queries = useQueryClient();
 	let review = $state<Review | null>(null);
 	let busy = $state(false);
 	let error = $state('');
@@ -63,6 +65,10 @@
 			} else if (msg?.type === 'calliope:navigate') {
 				const url = new URL(String(msg.path), location.origin);
 				if (url.origin === location.origin) void goto(url.pathname + url.search);
+			} else if (msg?.type === 'calliope:refresh') {
+				// The editor keeps its own copy and would save it over the agent's change.
+				if (/^\/project\/\d+\/editor/.test(location.pathname)) location.reload();
+				else void queries.invalidateQueries();
 			} else if (msg?.type === 'calliope:review' && Array.isArray(msg.review?.items)) {
 				error = '';
 				review = msg.review as Review;

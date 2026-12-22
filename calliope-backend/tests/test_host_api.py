@@ -97,3 +97,56 @@ def test_a_render_waits_for_the_users_confirmation(client, project):
     # With no image workflow imported nothing can queue, but the approved prompt is kept.
     assert res.status_code in (200, 400, 422), res.text
     assert "blue coat" in str(_call(client, "list_characters", project_id=project).json())
+
+
+def test_page_actions_are_offered_without_renders_secrets_or_the_llm(client):
+    tools = {t["name"]: t for t in client.get("/api/host/tools").json()["tools"]}
+    assert {
+        "create_workflow", "delete_workflow", "delete_project", "pause_queue", "cancel_job",
+        "export_film", "put_timeline", "create_canvas", "delete_canvas", "delete_library_media",
+        "update_settings",
+    } <= set(tools)  # fmt: skip
+    assert not {
+        "create_job", "retry_job", "regenerate_node", "run_workflow_node", "generate",
+        "generate_videos", "generate_assets", "upscale_video", "generate_story", "llm_test",
+        "post_message", "confirm", "get_asset_file",
+    } & set(tools)  # fmt: skip
+    settings = tools["update_settings"]["parameters"]["properties"]
+    assert "queue_concurrency" in settings
+    assert not [k for k in settings if "key" in k or "shell" in k or k.endswith("_dir")]
+    assert "$ref" not in str(list(tools.values()))
+    assert _call(client, "update_settings", {"agent_shell_enabled": True}).status_code == 422
+
+
+def test_page_actions_reach_the_same_routes_as_the_pages(client):
+    made = _call(client, "create_project", {"title": "Film", "idea": "A lamp"}).json()
+    project = made.get("project_id") or made["result"]["id"]
+    canvas = _call(client, "create_canvas", {"title": "Board"}, project_id=project)
+    canvas = canvas.json()["result"]["canvas"]["id"]
+    assert client.get(f"/api/canvas/{canvas}").status_code == 200
+    # The open project is used when none is named.
+    assert _call(client, "get_timeline", project_id=project).json()["ok"]
+    assert _call(client, "get_timeline").status_code == 422
+    assert _call(client, "delete_project", project_id=project).json()["ok"]
+    assert _call(client, "get_project", {"project_id": project}).status_code == 404
+
+
+def test_a_shipped_workflow_can_be_imported_and_changed(client):
+    examples = _call(client, "list_example_workflows").json()["result"]
+    example = next(e for e in examples if e["file"].startswith("Krea2"))
+    model = example["models"][0]
+    workflow = _call(
+        client,
+        "import_example_workflow",
+        {"file": example["file"], "kind": "image", "changes": [{**model, "value": "mine.gguf"}]},
+    ).json()["result"]["id"]
+
+    def stored():
+        return str(client.get(f"/api/workflows/{workflow}").json()["workflow_json"])
+
+    assert "mine.gguf" in stored()
+    change = {"workflow_id": workflow, "changes": [{**model, "value": "other.gguf"}]}
+    assert _call(client, "change_workflow_inputs", change).json()["ok"]
+    assert "other.gguf" in stored()
+    change["changes"][0]["input"] = "nope"
+    assert _call(client, "change_workflow_inputs", change).status_code == 422
