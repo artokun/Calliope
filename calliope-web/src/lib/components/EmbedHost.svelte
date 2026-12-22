@@ -110,7 +110,9 @@
 		aria-label={t('agentChat.reviewHint')}
 		onclose={() => (review = null)}
 	>
-		<p class="hint">{t('agentChat.reviewHint')}</p>
+		<!-- Takes the first focus, or the first prompt would open scrolled to its end. -->
+		<!-- svelte-ignore a11y_autofocus -->
+		<p class="hint" tabindex="-1" autofocus>{t('agentChat.reviewHint')}</p>
 		<div class="items">
 			{#each review.items as item (`${item.entity}:${item.id}`)}
 				<section>
@@ -175,6 +177,9 @@
 	.hint,
 	.error {
 		margin: 0;
+	}
+	.hint {
+		outline: none;
 	}
 	.error {
 		color: var(--error);
