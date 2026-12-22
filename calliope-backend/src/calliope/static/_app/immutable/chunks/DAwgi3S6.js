@@ -1,0 +1,1 @@
+import{F as t,i,k as c,u as f}from"./C-_Pkg5Y.js";import{B as y}from"./Dab_Ejia.js";const k=Symbol("NaN");function u(r,e,n){c&&f();var o=new y(r),s=!t();i(()=>{var a=e();a!==a&&(a=k),s&&a!==null&&typeof a=="object"&&(a={}),o.ensure(a,n)})}export{u as k};
