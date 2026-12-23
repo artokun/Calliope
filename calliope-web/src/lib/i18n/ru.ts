@@ -36,7 +36,7 @@ export const ru = {
 	'videos.failed': 'Не удалось загрузить видео.',
 	'videos.onYoutube': 'Смотреть на YouTube',
 	'about.title': 'Calliope создаёт Benji',
-	'about.body': 'Benji ведёт YouTube-канал Future Thinker о создании фильмов с помощью ИИ на своём компьютере. Подписывайтесь, задавайте вопросы и следите за новинками.',
+	'about.body': 'Benji ведёт YouTube-канал Benji’s AI Playground о создании фильмов с помощью ИИ на своём компьютере. Подписывайтесь, задавайте вопросы и следите за новинками.',
 	'about.latest': 'Последнее видео',
 	'about.seeAll': 'Все видео',
 	'about.youtube': 'Уроки, демонстрации и новые версии',

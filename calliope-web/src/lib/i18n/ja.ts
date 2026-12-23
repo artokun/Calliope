@@ -38,7 +38,7 @@ export const ja: Dict = {
 	'videos.failed': '動画を読み込めませんでした。',
 	'videos.onYoutube': 'YouTube で見る',
 	'about.title': 'Calliope は Benji が制作しています',
-	'about.body': 'Benji は、自分のパソコンで AI を使って映画を作る YouTube チャンネル「Future Thinker」を運営しています。フォローして、質問し、次の展開をチェックしてください。',
+	'about.body': 'Benji は、自分のパソコンで AI を使って映画を作る YouTube チャンネル「Benji’s AI Playground」を運営しています。フォローして、質問し、次の展開をチェックしてください。',
 	'about.latest': '最新の動画',
 	'about.seeAll': 'すべての動画を見る',
 	'about.youtube': 'チュートリアル、デモ、新リリース',

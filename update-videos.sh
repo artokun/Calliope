@@ -4,12 +4,16 @@
 # Needs yt-dlp.
 set -euo pipefail
 cd "$(dirname "$0")"
-channel=7r7KoaJZhRbu_MmRFdeYSg
+channel=ybCsobEq5NzKKIRkpVZjYQ
 list() { yt-dlp --flat-playlist -J "$1"; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 list "https://www.youtube.com/playlist?list=UU$channel" >"$tmp/all"
-list "https://www.youtube.com/channel/UC$channel/shorts" >"$tmp/shorts"
+# A channel without Shorts has no such page. Any other failure stops here.
+if ! list "https://www.youtube.com/channel/UC$channel/shorts" >"$tmp/shorts" 2>"$tmp/err"; then
+	grep -q "does not have a shorts tab" "$tmp/err" || { cat "$tmp/err" >&2; exit 1; }
+	echo '{"entries": []}' >"$tmp/shorts"
+fi
 python3 -I - "$tmp" calliope-backend/src/calliope/channel_videos.json <<'PY'
 import json, sys
 tmp, out = sys.argv[1:]

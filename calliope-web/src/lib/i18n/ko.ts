@@ -38,7 +38,7 @@ export const ko: Dict = {
 	'videos.failed': '동영상을 불러오지 못했습니다.',
 	'videos.onYoutube': 'YouTube에서 보기',
 	'about.title': 'Calliope는 Benji가 만듭니다',
-	'about.body': 'Benji는 내 컴퓨터에서 AI로 영화를 만드는 YouTube 채널 Future Thinker를 운영합니다. 팔로우하고, 질문하고, 다음 소식을 확인하세요.',
+	'about.body': 'Benji는 내 컴퓨터에서 AI로 영화를 만드는 YouTube 채널 Benji’s AI Playground를 운영합니다. 팔로우하고, 질문하고, 다음 소식을 확인하세요.',
 	'about.latest': '최신 동영상',
 	'about.seeAll': '모든 동영상 보기',
 	'about.youtube': '튜토리얼, 데모, 새 릴리스',

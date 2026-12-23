@@ -21,7 +21,7 @@ from calliope.config import settings
 log = logging.getLogger(__name__)
 router = APIRouter()
 
-FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UC7r7KoaJZhRbu_MmRFdeYSg"
+FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCybCsobEq5NzKKIRkpVZjYQ"
 SHIPPED = Path(__file__).resolve().parent.parent / "channel_videos.json"
 _CHECK_EVERY_SEC = 3600
 _NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
@@ -62,7 +62,7 @@ async def list_videos() -> list[dict[str, Any]]:
     global _checked_at
     shipped = _read(SHIPPED)
     known = {row["id"] for row in shipped}
-    path = settings.data_dir / "channel_videos_new.json"
+    path = settings.data_dir / "channel_videos_playground.json"
     newer = {row["id"]: row for row in _read(path)}
     if _checked_at is None or time.monotonic() - _checked_at > _CHECK_EVERY_SEC:
         try:

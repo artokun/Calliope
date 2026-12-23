@@ -38,7 +38,7 @@ export const es: Dict = {
 	'videos.failed': 'No se pudieron cargar los vídeos.',
 	'videos.onYoutube': 'Ver en YouTube',
 	'about.title': 'Calliope es obra de Benji',
-	'about.body': 'Benji dirige Future Thinker, un canal de YouTube sobre cómo hacer películas con IA en tu propio ordenador. Síguelo, pregunta y descubre lo que viene.',
+	'about.body': 'Benji dirige Benji’s AI Playground, un canal de YouTube sobre cómo hacer películas con IA en tu propio ordenador. Síguelo, pregunta y descubre lo que viene.',
 	'about.latest': 'Último vídeo',
 	'about.seeAll': 'Ver todos los vídeos',
 	'about.youtube': 'Tutoriales, demos y novedades',

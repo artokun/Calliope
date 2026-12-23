@@ -38,7 +38,7 @@ export const de: Dict = {
 	'videos.failed': 'Die Videos konnten nicht geladen werden.',
 	'videos.onYoutube': 'Auf YouTube ansehen',
 	'about.title': 'Calliope ist von Benji',
-	'about.body': 'Benji betreibt Future Thinker, einen YouTube-Kanal über das Filmemachen mit KI auf dem eigenen Computer. Folge ihm, stelle Fragen und sieh, was als Nächstes kommt.',
+	'about.body': 'Benji betreibt Benji’s AI Playground, einen YouTube-Kanal über das Filmemachen mit KI auf dem eigenen Computer. Folge ihm, stelle Fragen und sieh, was als Nächstes kommt.',
 	'about.latest': 'Neuestes Video',
 	'about.seeAll': 'Alle Videos ansehen',
 	'about.youtube': 'Tutorials, Demos und neue Versionen',

@@ -11,6 +11,7 @@
 	let filter = $state<(typeof FILTERS)[number]>('all');
 	let playing = $state<string | null>(null);
 
+	const hasShorts = $derived(($query.data ?? []).some((v) => v.short));
 	const videos = $derived(
 		($query.data ?? []).filter((v) => filter === 'all' || v.short === (filter === 'shorts')),
 	);
@@ -22,13 +23,15 @@
 
 <main>
 	<div class="bar">
-		<div class="filters">
-			{#each FILTERS as name (name)}
-				<button type="button" aria-pressed={filter === name} onclick={() => (filter = name)}>
-					{t(`videos.${name}`)}
-				</button>
-			{/each}
-		</div>
+		{#if hasShorts}
+			<div class="filters">
+				{#each FILTERS as name (name)}
+					<button type="button" aria-pressed={filter === name} onclick={() => (filter = name)}>
+						{t(`videos.${name}`)}
+					</button>
+				{/each}
+			</div>
+		{/if}
 		{#if $query.data}<span>{t('videos.count', { count: videos.length })}</span>{/if}
 		<a href={CREATOR_LINKS[0].url} target="_blank" rel="noopener">{t('videos.onYoutube')}</a>
 	</div>

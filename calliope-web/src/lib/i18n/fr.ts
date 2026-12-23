@@ -38,7 +38,7 @@ export const fr: Dict = {
 	'videos.failed': 'Impossible de charger les vidéos.',
 	'videos.onYoutube': 'Voir sur YouTube',
 	'about.title': 'Calliope est créé par Benji',
-	'about.body': 'Benji anime Future Thinker, une chaîne YouTube consacrée à la création de films avec l’IA sur son propre ordinateur. Suivez-le, posez vos questions et découvrez la suite.',
+	'about.body': 'Benji anime Benji’s AI Playground, une chaîne YouTube consacrée à la création de films avec l’IA sur son propre ordinateur. Suivez-le, posez vos questions et découvrez la suite.',
 	'about.latest': 'Dernière vidéo',
 	'about.seeAll': 'Voir toutes les vidéos',
 	'about.youtube': 'Tutoriels, démos et nouveautés',

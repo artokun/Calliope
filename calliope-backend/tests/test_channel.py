@@ -39,7 +39,7 @@ def feed(monkeypatch, tmp_path):
 
 def test_new_uploads_come_first_and_are_remembered(client, feed):
     shipped = client.get("/api/channel/videos").json()
-    assert len(shipped) > 500
+    assert shipped and shipped == channel._read(channel.SHIPPED)
     feed["xml"] = _feed(
         (shipped[0]["id"], "Already known", "watch", "2026-12-20T00:00:00+00:00"),
         ("older", "Older &amp; new", "shorts/older", "2027-01-01T00:00:00+00:00"),
@@ -58,4 +58,5 @@ def test_new_uploads_come_first_and_are_remembered(client, feed):
 @pytest.mark.parametrize("xml", [None, "<html>not a feed"])
 def test_a_failed_feed_still_lists_the_shipped_videos(client, feed, xml):
     feed["xml"] = xml
-    assert len(client.get("/api/channel/videos").json()) > 500
+    shipped = channel._read(channel.SHIPPED)
+    assert shipped and client.get("/api/channel/videos").json() == shipped

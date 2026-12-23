@@ -36,7 +36,7 @@ export const en = {
 	'videos.failed': 'The videos couldn\'t be loaded.',
 	'videos.onYoutube': 'Watch on YouTube',
 	'about.title': 'Calliope is made by Benji',
-	'about.body': 'Benji runs Future Thinker, a YouTube channel about making films with AI on your own computer. Follow along, ask questions and see what is coming next.',
+	'about.body': 'Benji runs Benji’s AI Playground, a YouTube channel about making films with AI on your own computer. Follow along, ask questions and see what is coming next.',
 	'about.latest': 'Latest video',
 	'about.seeAll': 'See all videos',
 	'about.youtube': 'Tutorials, demos and new releases',

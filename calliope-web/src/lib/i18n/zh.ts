@@ -38,7 +38,7 @@ export const zh: Dict = {
 	'videos.failed': '无法加载视频。',
 	'videos.onYoutube': '在 YouTube 上观看',
 	'about.title': 'Calliope 由 Benji 制作',
-	'about.body': 'Benji 运营 YouTube 频道 Future Thinker，分享如何在自己的电脑上用 AI 制作影片。欢迎关注、提问，了解最新动态。',
+	'about.body': 'Benji 运营 YouTube 频道 Benji’s AI Playground，分享如何在自己的电脑上用 AI 制作影片。欢迎关注、提问，了解最新动态。',
 	'about.latest': '最新视频',
 	'about.seeAll': '查看全部视频',
 	'about.youtube': '教程、演示和新版本',
