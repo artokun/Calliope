@@ -19,9 +19,9 @@ def project(client):
 
 
 def _events_during(action):
-    before = len(event_bus.recent)
+    before = list(event_bus.recent)  # capped, so its length says nothing in a long run
     action()
-    return [e["type"] for e in event_bus.recent[before:]]
+    return [e["type"] for e in event_bus.recent if not any(e is old for old in before)]
 
 
 def test_lists_tools_once_without_llm_shell_or_file_tools(client):
